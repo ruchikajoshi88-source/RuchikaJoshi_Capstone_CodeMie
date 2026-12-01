@@ -74,18 +74,18 @@ export default function DownloadBrochureCard() {
           type="button"
           className="btn btn-primary"
           onClick={onDownload}
-          data-testid="download-brochure-button"
+          data-testid="download-brochure-btn"
         >
           Download
         </button>
       </div>
 
       {error ? (
-        <div className="error" role="alert" data-testid="download-brochure-error">
+        <div className="error" role="alert" data-testid="brochure-error-banner">
           {error}
         </div>
       ) : (
-        <div className="helper" data-testid="download-brochure-helper-text">
+        <div className="helper" data-testid="brochure-helper-text">
           {BROCHURE_HELPER_TEXT}
         </div>
       )}

@@ -81,7 +81,7 @@ export default function BookingForm({ onCreated }) {
               value={form.fullName}
               onChange={onChange}
               placeholder="Jane Doe"
-              data-testid="input-full-name"
+              data-testid="customer-name-input"
             />
           </Field>
 
@@ -92,7 +92,7 @@ export default function BookingForm({ onCreated }) {
               value={form.email}
               onChange={onChange}
               placeholder="jane@example.com"
-              data-testid="input-email"
+              data-testid="customer-email-input"
             />
           </Field>
         </div>
@@ -118,14 +118,14 @@ export default function BookingForm({ onCreated }) {
               max="10"
               value={form.people}
               onChange={onChange}
-              data-testid="input-people"
+              data-testid="travelers-input"
             />
           </Field>
         </div>
 
         <div className="row">
           <Field id="tourId" label="Tour">
-            <select id="tourId" name="tourId" value={form.tourId} onChange={onChange} data-testid="select-tour">
+            <select id="tourId" name="tourId" value={form.tourId} onChange={onChange} data-testid="tour-select">
               {TOURS.map((t) => (
                 <option key={t.id} value={t.id}>
                   {t.name} ({t.durationDays}d)
@@ -141,7 +141,7 @@ export default function BookingForm({ onCreated }) {
               type="date"
               value={form.travelDate}
               onChange={onChange}
-              data-testid="input-travel-date"
+              data-testid="travel-date-input"
             />
           </Field>
         </div>
@@ -161,7 +161,7 @@ export default function BookingForm({ onCreated }) {
           </div>
 
           <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "flex-end" }}>
-            <button type="submit" className="btn btn-primary" disabled={status.loading} data-testid="book-tour-submit">
+            <button type="submit" className="btn btn-primary" disabled={status.loading} data-testid="submit-booking-btn">
               {status.loading ? "Booking..." : "Book now"}
             </button>
           </div>

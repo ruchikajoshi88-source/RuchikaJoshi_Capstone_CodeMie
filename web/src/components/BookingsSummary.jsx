@@ -10,7 +10,7 @@ export default function BookingsSummary({ bookings, onRefresh }) {
         </button>
       </div>
 
-      <table className="table" data-testid="bookings-table">
+      <table className="table" data-testid="booking-history-list">
         <thead>
           <tr>
             <th>Tour</th>
@@ -29,7 +29,7 @@ export default function BookingsSummary({ bookings, onRefresh }) {
             </tr>
           ) : (
             bookings.map((b) => (
-              <tr key={b.id} data-testid="booking-row">
+              <tr key={b.id} data-testid="booking-history-item">
                 <td>{b.tourName}</td>
                 <td>{b.travelDate}</td>
                 <td>{b.people}</td>

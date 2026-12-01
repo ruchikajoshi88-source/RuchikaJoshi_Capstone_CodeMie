@@ -35,13 +35,13 @@ describe("DownloadBrochureCard", () => {
 
   it("shows helper text and no error initially", () => {
     render(<DownloadBrochureCard />);
-    expect(screen.getByTestId("download-brochure-helper-text").textContent).toBe(HELPER);
-    expect(screen.queryByTestId("download-brochure-error")).toBeNull();
+    expect(screen.getByTestId("brochure-helper-text").textContent).toBe(HELPER);
+    expect(screen.queryByTestId("brochure-error-banner")).toBeNull();
   });
 
   it("downloads tour-brochure.pdf via Blob URL and revokes it", () => {
     render(<DownloadBrochureCard />);
-    fireEvent.click(screen.getByTestId("download-brochure-button"));
+    fireEvent.click(screen.getByTestId("download-brochure-btn"));
     expect(createSpy).toHaveBeenCalledTimes(1);
     expect(createSpy.mock.calls[0][0]).toBeInstanceOf(Blob);
     expect(downloadName).toBe("tour-brochure.pdf");
@@ -51,22 +51,22 @@ describe("DownloadBrochureCard", () => {
   it("?simulate_error=true shows inline error, hides helper, and creates no file", () => {
     setSearch("?simulate_error=true");
     render(<DownloadBrochureCard />);
-    fireEvent.click(screen.getByTestId("download-brochure-button"));
-    expect(screen.getByTestId("download-brochure-error").textContent).toBe(ERROR);
-    expect(screen.queryByTestId("download-brochure-helper-text")).toBeNull();
+    fireEvent.click(screen.getByTestId("download-brochure-btn"));
+    expect(screen.getByTestId("brochure-error-banner").textContent).toBe(ERROR);
+    expect(screen.queryByTestId("brochure-helper-text")).toBeNull();
     expect(createSpy).not.toHaveBeenCalled();
   });
 
   it("clears the error on the next valid download", () => {
     setSearch("?simulate_error=true");
     render(<DownloadBrochureCard />);
-    fireEvent.click(screen.getByTestId("download-brochure-button"));
-    expect(screen.getByTestId("download-brochure-error")).toBeTruthy();
+    fireEvent.click(screen.getByTestId("download-brochure-btn"));
+    expect(screen.getByTestId("brochure-error-banner")).toBeTruthy();
 
     setSearch("");
-    fireEvent.click(screen.getByTestId("download-brochure-button"));
-    expect(screen.queryByTestId("download-brochure-error")).toBeNull();
-    expect(screen.getByTestId("download-brochure-helper-text").textContent).toBe(HELPER);
+    fireEvent.click(screen.getByTestId("download-brochure-btn"));
+    expect(screen.queryByTestId("brochure-error-banner")).toBeNull();
+    expect(screen.getByTestId("brochure-helper-text").textContent).toBe(HELPER);
     expect(createSpy).toHaveBeenCalledTimes(1);
   });
 });

@@ -1,6 +1,6 @@
 # Tour Booking & Summary Interface (SCRUM-8)
 
-This repo contains a minimal baseline app for a Tour Booking & Summary Interface, with a React (V) frontend and a node/Express API macked by SQLite persistence.
+This repo contains a minimal baseline app for a Tour Booking & Summary Interface, with a React (Vite) frontend and a Node/Express API backed by SQLite persistence.
 
 ## Stack
 - Web: React (Vite)
@@ -19,15 +19,15 @@ npm --workspace api run dev
 
 2) Start the web app
 ```bash
-npm -workspace web run dev
+npm --workspace web run dev
 # Web runs on http://localhost:5174
 ```
 
-The web deve server proxies requests for `/api` -> `http://localhost:5173`.
+The web dev server proxies requests for `/api` -> `http://localhost:5173`.
 
 ## API endpoints
 - `GET /api/bookings`: returns all bookings from SQLite
-- ``POST /api/bookings``: creates a booking and persists it to SQLite
+- `POST /api/bookings`: creates a booking and persists it to SQLite
 
 ## Download Brochure (Demo)
 The Web UI includes a "Download Brochure" card that:
@@ -37,7 +37,10 @@ The Web UI includes a "Download Brochure" card that:
 - Supports `?simulate_error=true` to show an inline error: `Unable to generate brochure (demo)`
 
 ## Test Ids
- All `data-testid` attributes are canonical kebab-case (e.g. `booking-form`, `download-brochure-button`).
+All `data-testid` attributes are canonical kebab-case (e.g. `booking-form`, `download-brochure-btn`).
+
+## SQLite location
+The database file is `api/data.sqlite3`, created automatically on server startup. Override the path with the `DB_PATH` environment variable.
 
 ## Same-origin serving
 After `npm run build`, `npm start` serves the built web UI and `/api` from the same origin (http://localhost:5173).
