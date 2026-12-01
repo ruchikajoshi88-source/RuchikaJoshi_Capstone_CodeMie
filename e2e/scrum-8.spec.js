@@ -50,32 +50,32 @@ test.describe("API: bookings", () => {
 test.describe("UI: booking persistence", () => {
   test("a booking created in the UI survives a page reload", async ({ page }) => {
     await page.goto("/");
-    await page.getByTestId("input-full-name").fill("Persist Pat");
-    await page.getByTestId("input-email").fill("pat@example.com");
-    await page.getByTestId("book-tour-submit").click();
+    await page.getByTestId("customer-name-input").fill("Persist Pat");
+    await page.getByTestId("customer-email-input").fill("pat@example.com");
+    await page.getByTestId("submit-booking-btn").click();
     await expect(page.getByTestId("booking-success")).toBeVisible();
-    await expect(page.getByTestId("booking-row").filter({ hasText: "Persist Pat" })).toHaveCount(1);
+    await expect(page.getByTestId("booking-history-item").filter({ hasText: "Persist Pat" })).toHaveCount(1);
 
     await page.reload();
-    await expect(page.getByTestId("booking-row").filter({ hasText: "Persist Pat" })).toHaveCount(1);
+    await expect(page.getByTestId("booking-history-item").filter({ hasText: "Persist Pat" })).toHaveCount(1);
   });
 });
 
 test.describe("UI: DownloadBrochureCard", () => {
   test("downloads tour-brochure.pdf, shows helper text, no error", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByTestId("download-brochure-helper-text")).toHaveText(HELPER);
-    await expect(page.getByTestId("download-brochure-error")).toHaveCount(0);
+    await expect(page.getByTestId("brochure-helper-text")).toHaveText(HELPER);
+    await expect(page.getByTestId("brochure-error-banner")).toHaveCount(0);
 
     const [download] = await Promise.all([
       page.waitForEvent("download"),
-      page.getByTestId("download-brochure-button").click()
+      page.getByTestId("download-brochure-btn").click()
     ]);
     expect(download.suggestedFilename()).toBe("tour-brochure.pdf");
     const file = await download.path();
     const head = fs.readFileSync(file).subarray(0, 5).toString("latin1");
     expect(head).toBe("%PDF-");
-    await expect(page.getByTestId("download-brochure-helper-text")).toHaveText(HELPER);
+    await expect(page.getByTestId("brochure-helper-text")).toHaveText(HELPER);
   });
 
   test("?simulate_error=true shows inline error, hides helper, recovers on next valid download", async ({ page }) => {
@@ -85,20 +85,20 @@ test.describe("UI: DownloadBrochureCard", () => {
       downloaded = true;
     });
 
-    await page.getByTestId("download-brochure-button").click();
-    await expect(page.getByTestId("download-brochure-error")).toHaveText(ERROR);
-    await expect(page.getByTestId("download-brochure-helper-text")).toHaveCount(0);
+    await page.getByTestId("download-brochure-btn").click();
+    await expect(page.getByTestId("brochure-error-banner")).toHaveText(ERROR);
+    await expect(page.getByTestId("brochure-helper-text")).toHaveCount(0);
     expect(downloaded).toBe(false);
 
     // Recovery: drop the flag client-side (no reload, so component error state persists) and retry.
     await page.evaluate(() => window.history.replaceState({}, "", "/"));
     const [download] = await Promise.all([
       page.waitForEvent("download"),
-      page.getByTestId("download-brochure-button").click()
+      page.getByTestId("download-brochure-btn").click()
     ]);
     expect(download.suggestedFilename()).toBe("tour-brochure.pdf");
-    await expect(page.getByTestId("download-brochure-error")).toHaveCount(0);
-    await expect(page.getByTestId("download-brochure-helper-text")).toHaveText(HELPER);
+    await expect(page.getByTestId("brochure-error-banner")).toHaveCount(0);
+    await expect(page.getByTestId("brochure-helper-text")).toHaveText(HELPER);
   });
 });
 
@@ -145,7 +145,7 @@ test.describe("UI: layout and test ids", () => {
 
   test("all data-testid values are canonical kebab-case", async ({ page }) => {
     await page.goto("/?simulate_error=true");
-    await page.getByTestId("download-brochure-button").click(); // render error state too
+    await page.getByTestId("download-brochure-btn").click(); // render error state too
     const bad = await page.evaluate(() =>
       Array.from(document.querySelectorAll("[data-testid]"))
         .map((e) => e.getAttribute("data-testid"))
