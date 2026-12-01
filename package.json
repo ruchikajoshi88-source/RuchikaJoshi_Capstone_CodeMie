@@ -10,6 +10,10 @@
     "build": "npm --workspace api run build && npm --workspace web run build",
     "start": "npm -workspace api run start",
     "lint": "npm --workspace web run lint",
-    "test": "npm --workspace api run test && npm --workspace web run test"
+    "test": "npm --workspace api run test && npm --workspace web run test",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1"
   }
 }
